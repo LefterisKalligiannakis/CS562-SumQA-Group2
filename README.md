@@ -8,19 +8,21 @@ All runs (M1) Qwen2.5-Coder 7B [Results CSV](kit/results/results_B.csv)
 
 | Method          | Fully correct | Partially correct | Accuracy   | Macro F1   | Empty answers | Syntax errors |
 | --------------- | ------------- | ----------------- | ---------- | ---------- | ------------- | ------------- |
-| Ontology        | --            | --                | --         | --         | --            | --            |
+| Ontology        | 248/463       | 82                | 53.56%     | 60.48%     | 118           | 11            |
 | BM25 retrieval  | 256/463       | 66                | 55.29%     | 63.13%     | 95            | 31            |
-| ABSTAT | --            | --                | --         | --         | --            | --            |
+| ABSTAT          | 245/463       | 83                | 52.92%     | 60.00%     | 116           | 11            |
 | Type-based      | --            | --                | --         | --         | --            | --            |
 
 ### 1,000 context tokens
 
 | Method          | Fully correct | Partially correct | Accuracy   | Macro F1   | Empty answers | Syntax errors |
 | --------------- | ------------- | ----------------- | ---------- | ---------- | ------------- | ------------- |
-| Ontology        | --            | --                | --         | --         | --            | --            |
+| Ontology        | 249/462       | 73                | 53.90%     | 60.37%     | 113           | 21            |
 | BM25 retrieval  | 252/463       | 73                | **54.43%** | **62.88%** | 95            | 32            |
 | ABSTAT | 249/463       | 83                | 53.78%     | 60.87%     | 110           | 4             |
 | Type-based      | 248/463       | 84                | 53.56%     | 60.66%     | 117           | 1             |
+
+The ontology run skipped `sciqa-AQ0437`. Its scores cover 462 of the 463 benchmark questions.
 
 ### 2,000 context tokens
 
