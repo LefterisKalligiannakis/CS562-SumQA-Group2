@@ -1,3 +1,10 @@
 team,variant,context,benchmark,kg,budget,model,shots,token_counter,n,accuracy,macro_precision,macro_recall,macro_f1,mean_context_tokens,mean_prompt_tokens,n_correct,n_partial,n_wrong,n_empty,n_error,n_no_query
 B2,retrieval,retrieval,sciqa_test,orkg2023,1000,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5443,0.6135,0.7009,0.6288,922.9525,2236.1965,252,73,11,95,32,0
 B2,retrieval,retrieval,sciqa_test,orkg2023,2000,ollama:qwen2.5-coder:7b,3,cl100k,463,0.54,0.6148,0.7214,0.632,1858.9266,3343.9244,250,84,5,99,25,0
+B2,type_based,summary,sciqa_test,orkg2023,1000,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5356,0.5886,0.7171,0.6066,955.0,2257.4212,248,84,13,117,1,0
+B2,abstat,summary,sciqa_test,orkg2023,1000,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5378,0.5907,0.7171,0.6087,922.0,2303.4212,249,83,17,110,4,0
+B2,retrieval,retrieval,sciqa_test,orkg2023,500,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5529,0.6166,0.6955,0.6313,460.2916,1675.7754,256,66,15,95,31,0
+B2,ontology,ontology,sciqa_test,orkg2023,1000,ollama:qwen2.5-coder:7b,3,cl100k,462,0.539,0.5881,0.6959,0.6037,913.0,2242.4113,249,73,6,113,21,0
+B2,abstat,summary,sciqa_test,orkg2023,500,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5292,0.582,0.7084,0.6,487.0,1750.4212,245,83,8,116,11,0
+B2,ontology,ontology,sciqa_test,orkg2023,500,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5356,0.5871,0.7127,0.6048,449.0,1661.4212,248,82,4,118,11,0
+B2,type_based,summary,sciqa_test,orkg2023,500,ollama:qwen2.5-coder:7b,3,cl100k,463,0.5292,0.582,0.7084,0.6,481.0,1696.4212,245,83,12,118,5,0
