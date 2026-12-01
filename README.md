@@ -4,6 +4,12 @@
 
 All runs (M1) Qwen2.5-Coder 7B [Results CSV](kit/results/results_B.csv)
 
+### No-context baseline
+
+| Method     | Fully correct | Partially correct | Accuracy | Macro F1 | Empty answers | Query errors |
+| ---------- | ------------- | ----------------- | -------- | -------- | ------------- | ------------ |
+| No context | 218/463       | 76                | 47.08%   | 53.69%   | 81            | 42           |
+
 ### 500 context tokens
 
 | Method          | Fully correct | Partially correct | Accuracy   | Macro F1   | Empty answers | Syntax errors |
@@ -32,3 +38,4 @@ The ontology run skipped `sciqa-AQ0437`. Its scores cover 462 of the 463 benchma
 | BM25 retrieval  | 250/463       | 84                | 54.00%     | 63.20%     | 99            | 25            |
 | ABSTAT | --            | --                | --         | --         | --            | --            |
 | Type-based      | --            | --                | --         | --         | --            | --            |
+
