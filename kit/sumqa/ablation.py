@@ -65,7 +65,7 @@ def main():
             words = q["question"] + " " + " ".join(e.rsplit("/", 1)[-1].replace("_", " ") for e in q["entities"])
             return retrieval_context(schema, index, words, budget)
         if c == "summary":
-            return summary_context(a.summary, budget)
+            return summary_context(a.summary, budget, order=first.get("summary_order", "frequency"))
         if c == "lines":
             return per_q.get(q["id"], [])
         return []

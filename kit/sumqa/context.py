@@ -99,9 +99,11 @@ def retrieval_context(schema: list[dict], index: BM25, question: str, budget: in
 
 
 # ---------------------------------------------------------------- summaries
-def summary_lines(summary: dict) -> list[str]:
-    """Serialise a summary: edges ordered by count; a node's description line comes
-    right before the first edge that uses it, so any prefix of the list is self-contained."""
+def summary_lines(summary: dict, *, order: str = "frequency") -> list[str]:
+    """Serialise edges by count, optionally prioritising one edge per property.
+
+    Describe each node before the first edge that uses it.
+    """
     nodes = {n["id"]: n for n in summary.get("nodes", [])}
     attrs = {}
     for a in summary.get("attributes", []):
@@ -121,8 +123,21 @@ def summary_lines(summary: dict) -> list[str]:
             extra = "; literals: " + ", ".join(f"{shorten(a['property'])}:{shorten(a['datatype'])}" for a in top)
         return f"{nid} = [{desc}]{size}{extra}"
 
+    edges = sorted(summary.get("edges", []), key=lambda e: -e.get("count", 0))
+    if order == "coverage":
+        first_edges, repeated_edges = [], []
+        seen_properties = set()
+        for edge in edges:
+            prop = edge["property"]
+            if prop in seen_properties:
+                repeated_edges.append(edge)
+            else:
+                first_edges.append(edge)
+                seen_properties.add(prop)
+        edges = first_edges + repeated_edges
+
     out, seen = [], set()
-    for e in sorted(summary.get("edges", []), key=lambda e: -e.get("count", 0)):
+    for e in edges:
         for nid in (e["source"], e["target"]):
             if nid not in seen:
                 out.append(node_line(nid))
@@ -134,6 +149,6 @@ def summary_lines(summary: dict) -> list[str]:
     return out
 
 
-def summary_context(summary_path: str, budget: int | None) -> list[str]:
+def summary_context(summary_path: str, budget: int | None, *, order: str = "frequency") -> list[str]:
     with open(summary_path, encoding="utf-8") as f:
-        return cut_to_budget(summary_lines(json.load(f)), budget)
+        return cut_to_budget(summary_lines(json.load(f), order=order), budget)

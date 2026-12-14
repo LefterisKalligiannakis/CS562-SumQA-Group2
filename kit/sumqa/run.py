@@ -72,6 +72,8 @@ def main():
     ap.add_argument("--kg", required=True, choices=sorted(KG_INFO))
     ap.add_argument("--context", required=True, choices=["none", "ontology", "retrieval", "summary", "lines"])
     ap.add_argument("--summary")
+    ap.add_argument("--summary-order", choices=("frequency", "coverage"), default="frequency",
+                    help="summary edge order: highest count first, or one edge per property before repeats")
     ap.add_argument("--lines")
     ap.add_argument("--schema", help="schema_elements.jsonl (default per KG)")
     ap.add_argument("--budget", type=int, default=1000, help="context tokens; 0 = no limit")
@@ -85,10 +87,14 @@ def main():
     ap.add_argument("--price-out", type=float, default=0.0)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    if a.summary_order == "coverage" and a.context != "summary":
+        ap.error("--summary-order coverage requires --context summary")
 
     info = KG_INFO[a.kg]
     budget = a.budget or None
-    variant = a.variant or a.context
+    default_variant = "summary_coverage" if a.summary_order == "coverage" else a.context
+    variant = a.variant or default_variant
+    summary_metadata = {"summary_order": a.summary_order} if a.summary_order == "coverage" else {}
     endpoint = a.endpoint or os.environ.get(info["endpoint_env"])
     if not endpoint:
         raise SystemExit(f"set --endpoint or ${info['endpoint_env']}")
@@ -102,7 +108,7 @@ def main():
         else:
             index = BM25([e["text"] for e in schema])
     elif a.context == "summary":
-        fixed = summary_context(a.summary, budget)
+        fixed = summary_context(a.summary, budget, order=a.summary_order)
     elif a.context == "lines":
         from .context import cut_to_budget
         per_q = {r["id"]: cut_to_budget(r["lines"], budget) for r in read_jsonl(a.lines)}
@@ -136,6 +142,7 @@ def main():
         sparql = extract_sparql(gen["text"])
         res = kg.query(sparql) if sparql else {"ok": False, "answers": [], "error": "no query in the answer"}
         rows.append({
+            **summary_metadata,
             "id": q["id"], "question": q["question"], "team": a.team, "variant": variant, "context": a.context,
             "budget": a.budget, "model": a.model, "shots": a.shots, "kg": a.kg, "benchmark": bench,
             "context_lines": len(lines), "context_tokens": count_tokens(context), "token_counter": COUNTER,
