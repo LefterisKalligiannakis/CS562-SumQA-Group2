@@ -1,0 +1,6 @@
+{
+ "questions": 40,
+ "necessity_rate": 0.125,
+ "necessary_tokens": 0.125,
+ "questions_robust": 0.875
+}
